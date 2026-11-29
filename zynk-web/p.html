@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profile · Zynk</title>
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem("zynk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<main id="top">
+<div class="wrap pp">
+  <div class="pcard glass strong" id="pcard"><p style="color:var(--muted)">Loading profile…</p></div>
+</div>
+<div class="pwall" id="pwall" hidden aria-hidden="true">
+  <div class="adcard glass strong" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <div class="adtop"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg><span>Made with Zynk</span><small>Sponsored</small></div>
+    <h4 id="pwTitle">Want a profile like this?</h4>
+    <p class="s">Create yours free in 2 minutes. NFC cards from LKR 2,500.</p>
+    <a class="sbtn" href="signup.html" style="display:block;text-align:center;text-decoration:none">Create mine free</a>
+    <button class="sbtn alt" id="pwCont" type="button">Continue to profile</button>
+  </div>
+</div>
+<button class="theme-btn" type="button" aria-label="Switch theme" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:max(16px,calc(env(safe-area-inset-right,0px) + 16px));z-index:70"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+</main>
+<script src="profile.js" defer></script>
+<script src="app.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

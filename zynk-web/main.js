@@ -186,18 +186,17 @@
     ["rT","rM","rC","rR"].forEach(function(id){$("#"+id).addEventListener("input",calc)}); calc();
   }
 
-  /* ---------- sign-up: preselect plan from ?plan= or #plan ---------- */
-  var form=$("#form");
-  if(form){
-    var want=(location.hash||"").replace("#","");
-    var pick=$("input[name=plan][value='"+want+"']"); if(pick) pick.checked=true;
-    form.addEventListener("submit",function(e){
-      e.preventDefault(); var n=$("#fName"), p=$("#fPhone"), dn2=$("#done");
-      if(!n.value.trim()||!p.value.trim()){dn2.textContent="Add your name and an email or mobile number to create your account.";form.classList.add("sent");dn2.style.background="color-mix(in srgb,var(--warn) 16%,transparent)";(n.value.trim()?p:n).focus();return}
-      var u=(($("#fUser")&&$("#fUser").value)||n.value).trim().toLowerCase().replace(/[^a-z0-9]/g,"")||"yourname";
-      dn2.style.background=""; dn2.textContent="Welcome to Zynk, "+n.value.trim()+". Your link will be zynk.lk/"+u+".";
-      var sm=document.createElement("small"); sm.textContent="Demo build: sign-up isn't connected to a server yet."; dn2.appendChild(sm);
-      form.classList.add("sent");
+  /* ---------- page transitions ----------
+     Browsers with cross-document View Transitions animate via CSS (@view-transition).
+     Others get a JS fade: blur out on link click, blur in on load. */
+  if(!("onpagereveal" in window)&&!reduce){
+    d.classList.add("no-vt");
+    document.addEventListener("click",function(e){
+      var a=e.target.closest&&e.target.closest("a[href]"); if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||a.target==="_blank"||a.hasAttribute("download")) return;
+      var href=a.getAttribute("href"); if(!/^[\w-]+\.html(#[\w-]*)?$/.test(href)) return;
+      var here=location.pathname.split("/").pop()||"index.html"; if(href.split("#")[0]===here) return;
+      e.preventDefault(); d.classList.add("leaving"); setTimeout(function(){location.href=href},260);
     });
+    addEventListener("pageshow",function(e){if(e.persisted)d.classList.remove("leaving")});
   }
 })();

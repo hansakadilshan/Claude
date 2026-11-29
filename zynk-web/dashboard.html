@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard · Zynk</title>
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem("zynk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<nav class="nav glass" id="nav" aria-label="Main">
+  <a href="index.html" class="logo" aria-label="Zynk home"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg>zynk</a>
+  <div class="links" id="links"><span class="blob" aria-hidden="true"></span><a href="index.html">Home</a><a href="cards.html">Business Cards</a><a href="solutions.html">Business Solutions</a><a href="pricing.html">Pricing</a><a href="about.html">About</a></div>
+  <button class="theme-btn" type="button" aria-label="Switch theme"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  <a href="login.html" class="nav-login">Log in</a>
+  <a href="signup.html" class="btn primary cta">Create free account</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
+</nav>
+<div class="sheet glass strong" id="sheet"><a href="index.html">Home</a><a href="cards.html">Business Cards</a><a href="solutions.html">Business Solutions</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="login.html" class="sheet-login">Log in</a><a href="signup.html" class="btn primary">Create free account</a></div>
+<main id="top">
+<section class="phero" style="padding-bottom:40px">
+  <div class="wrap">
+    <p id="dash-loading" style="color:var(--muted)">Loading your dashboard…</p>
+    <div id="dash-app" hidden>
+      <div class="dhead">
+        <div><span class="pill-plan free" id="planPill">Free plan</span><h1 style="margin-top:14px" id="hello">Hi.</h1><p style="color:var(--muted);margin:.4rem 0 0">Your profile has <b id="views">0</b> views.</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost glass sm" id="openLink" href="#" target="_blank" rel="noopener">View my profile</a><button class="btn ghost glass sm" id="logout" type="button">Log out</button></div>
+      </div>
+      <div class="dgrid">
+        <div class="dcol" id="editor">
+          <div class="panel glass"><h2>Profile</h2><div class="stack">
+            <div class="two"><div><label for="p_name">Name</label><input class="field" id="p_name" maxlength="40"></div><div><label for="p_headline">Headline</label><input class="field" id="p_headline" maxlength="60" placeholder="Wedding photographer · Kandy"></div></div>
+            <div><label for="p_bio">About you</label><textarea class="field" id="p_bio" maxlength="240" placeholder="One or two lines about what you do."></textarea></div>
+            <div><span class="lab" id="thLab2">Theme colour</span><div class="swatches" id="themes2" role="group" aria-labelledby="thLab2"><button type="button" class="sw" style="background:#0a7cff" data-c="#0a7cff" aria-pressed="false" aria-label="Blue"></button><button type="button" class="sw" style="background:#13a89e" data-c="#13a89e" aria-pressed="false" aria-label="Lagoon"></button><button type="button" class="sw" style="background:#ff6b4a" data-c="#ff6b4a" aria-pressed="false" aria-label="Coral"></button><button type="button" class="sw" style="background:#d99a12" data-c="#d99a12" aria-pressed="false" aria-label="Saffron"></button><button type="button" class="sw" style="background:#16181d" data-c="#16181d" aria-pressed="false" aria-label="Graphite"></button></div></div>
+          </div></div>
+          <div class="panel glass"><h2>Contact</h2><div class="stack">
+            <div class="two"><div><label for="p_whatsapp">WhatsApp</label><input class="field" id="p_whatsapp" inputmode="tel" placeholder="07X XXX XXXX" maxlength="20"></div><div><label for="p_phone">Phone</label><input class="field" id="p_phone" inputmode="tel" maxlength="20"></div></div>
+            <div><label for="p_email">Email</label><input class="field" id="p_email" type="email" maxlength="80"></div>
+          </div></div>
+          <div class="panel glass"><h2>Links</h2><p style="color:var(--muted);margin:-8px 0 14px;font-size:.92rem">Instagram, website, portfolio, booking page. Up to 8.</p>
+            <div class="stack" id="linkList"></div>
+            <button type="button" class="btn ghost glass sm add-link" id="addLink"><svg><use href="#i-plus"/></svg>Add link</button>
+          </div>
+          <div class="panel glass"><h2>Share</h2>
+            <div class="share">
+              <div class="qrbox"><canvas id="qr" aria-label="QR code for your profile"></canvas></div>
+              <div><div class="linkline"><code id="myLink"></code></div>
+                <div class="btns"><button type="button" class="btn primary sm" id="copyLink">Copy link</button><button type="button" class="btn ghost glass sm" id="dlQR">Download QR</button></div></div>
+            </div>
+          </div>
+          <div class="panel glass"><h2>Plan &amp; cards</h2>
+            <div id="upgrade"><p style="margin:0 0 14px;color:var(--muted)">On the free plan, visitors see a short Zynk banner before your profile. Order an NFC card or go Pro to remove it.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn primary sm" id="proBtn">Go Pro · LKR 490/month</button></div></div>
+            <p id="adfree" hidden style="margin:0;color:var(--ok);font-weight:600">Your profile is ad-free.</p>
+            <details class="orderform"><summary class="btn ghost glass sm"><svg><use href="#i-chip"/></svg>Order an NFC card</summary>
+              <form id="orderForm" class="stack" style="margin-top:14px" novalidate>
+                <div class="two"><div><label for="oMat">Material</label><select class="field" id="oMat"><option>Matte black PVC · LKR 2,500</option><option>Pearl white PVC · LKR 2,500</option><option>Walnut wood · LKR 4,900</option><option>Brushed steel · LKR 7,500</option><option>Gold-finish metal · LKR 8,900</option></select></div>
+                <div><label for="oQty">Quantity</label><input class="field" id="oQty" type="number" min="1" max="200" value="1"></div></div>
+                <div><label for="oAddr">Delivery address</label><input class="field" id="oAddr" autocomplete="street-address"></div>
+                <div><label for="oPhone">Phone for delivery</label><input class="field" id="oPhone" inputmode="tel" autocomplete="tel"></div>
+                <div class="err" role="alert"></div>
+                <button type="submit" class="btn primary sm">Request card</button>
+              </form>
+            </details>
+            <p id="orderMsg" role="status" style="margin:12px 0 0;font-weight:600"></p>
+            <div class="orders" id="orders"></div><p id="noOrders" style="color:var(--muted);font-size:.9rem;margin:12px 0 0">No orders yet.</p>
+            <div class="demo-box" id="demoBox" hidden>Demo mode: there are no payments here. Use these buttons to see how plans change your public page.
+              <div class="btns"><button type="button" class="btn ghost glass sm" data-demo-plan="free">Set Free</button><button type="button" class="btn ghost glass sm" data-demo-plan="pro">Set Pro</button><button type="button" class="btn ghost glass sm" data-demo-plan="card">Set NFC Card</button></div></div>
+          </div>
+          <div class="savebar glass strong"><span id="saveState" role="status">All changes saved.</span><button type="button" class="btn primary" id="saveBtn">Save changes</button></div>
+        </div>
+        <div class="preview-col">
+          <div class="phone glass">
+            <span class="island"></span>
+            <div class="screen">
+              <div class="view on"><div class="top"><span>9:41</span><span id="pvUrl">zynk.lk/</span></div>
+                <div class="center-v" id="pvBox" style="justify-content:flex-start;padding-top:18px"></div></div>
+              <div class="adwall" id="pvWall"><div class="adcard glass strong"><div class="adtop"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg><span>Made with Zynk</span><small>Sponsored</small></div><h4>Want a profile like this?</h4><p class="s">Create yours free in 2 minutes.</p><button class="sbtn" tabindex="-1">Create mine free</button><button class="sbtn alt" tabindex="-1">Continue to profile</button></div></div>
+            </div>
+          </div>
+          <label class="tg" style="display:flex;justify-content:center;margin-top:16px!important"><input type="checkbox" id="pvAd"><span>Preview what free-plan visitors see</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a href="index.html" class="logo" style="font-size:1.1rem"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg>zynk</a>
+    <nav aria-label="Footer"><a href="cards.html">Business Cards</a><a href="solutions.html">Business Solutions</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a></nav>
+    <span>© 2026 Zynk · Tap. Connect. Done. · Made in Sri Lanka</span>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="dashboard.js" defer></script>
+<script src="app.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

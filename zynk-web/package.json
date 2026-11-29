@@ -1,0 +1,11 @@
+{
+  "name": "zynk-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zynk website, accounts and public profiles",
+  "scripts": {
+    "start": "node server/server.js",
+    "admin": "node server/admin.js"
+  },
+  "engines": { "node": ">=18" }
+}

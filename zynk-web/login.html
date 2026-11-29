@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Log in · Zynk</title>
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem("zynk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<nav class="nav glass" id="nav" aria-label="Main">
+  <a href="index.html" class="logo" aria-label="Zynk home"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg>zynk</a>
+  <div class="links" id="links"><span class="blob" aria-hidden="true"></span><a href="index.html">Home</a><a href="cards.html">Business Cards</a><a href="solutions.html">Business Solutions</a><a href="pricing.html">Pricing</a><a href="about.html">About</a></div>
+  <button class="theme-btn" type="button" aria-label="Switch theme"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  <a href="login.html" class="nav-login">Log in</a>
+  <a href="signup.html" class="btn primary cta">Create free account</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
+</nav>
+<div class="sheet glass strong" id="sheet"><a href="index.html">Home</a><a href="cards.html">Business Cards</a><a href="solutions.html">Business Solutions</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="login.html" class="sheet-login">Log in</a><a href="signup.html" class="btn primary">Create free account</a></div>
+<main id="top">
+<section class="phero">
+  <div class="wrap">
+    <div class="auth glass strong rv">
+      <h1>Welcome back.</h1>
+      <p class="lede">Log in to edit your profile, get your QR code and order cards.</p>
+      <form class="form" id="loginForm" novalidate>
+        <div><label for="lLogin">Email, mobile or Zynk link</label><input class="field" id="lLogin" required autocomplete="username"></div>
+        <div><label for="lPass">Password</label><input class="field" id="lPass" type="password" required autocomplete="current-password"></div>
+        <div class="err" role="alert"></div>
+        <button class="btn primary" type="submit">Log in</button>
+      </form>
+      <p class="alt">New to Zynk? <a href="signup.html">Create a free account</a></p>
+      <p class="mode-note" data-mode-note hidden>Demo mode: accounts are saved in this browser only. Run the Zynk server to store them for real.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a href="index.html" class="logo" style="font-size:1.1rem"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg>zynk</a>
+    <nav aria-label="Footer"><a href="cards.html">Business Cards</a><a href="solutions.html">Business Solutions</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a></nav>
+    <span>© 2026 Zynk · Tap. Connect. Done. · Made in Sri Lanka</span>
+  </div>
+</footer>
+<script src="app.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
