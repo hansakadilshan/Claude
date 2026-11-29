@@ -12,7 +12,7 @@ const write = () => { fs.writeFileSync(DB_FILE + ".tmp", JSON.stringify(db, null
 const [cmd, a, b, c] = process.argv.slice(2);
 
 if (cmd === "list") {
-  console.table(Object.values(db.users).map((u) => ({ username: u.username, login: u.login, plan: u.plan, wants: u.wants, views: u.views || 0, orders: (u.orders || []).length, created: u.created.slice(0, 10) })));
+  console.table(Object.values(db.users).map((u) => ({ username: u.username, login: u.login, plan: u.plan, wants: u.wants, views: (u.stats && u.stats.views) || u.views || 0, leads: (u.leads || []).length, orders: (u.orders || []).length, created: u.created.slice(0, 10) })));
 } else if (cmd === "orders") {
   const rows = []; Object.values(db.users).forEach((u) => (u.orders || []).forEach((o) => rows.push({ username: u.username, id: o.id, type: o.type, item: o.material, qty: o.qty, phone: o.phone, address: o.address, status: o.status, date: o.created.slice(0, 10) })));
   console.table(rows);

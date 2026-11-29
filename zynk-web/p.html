@@ -16,18 +16,38 @@
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <main id="top">
 <div class="wrap pp">
-  <div class="pcard glass strong" id="pcard"><p style="color:var(--muted)">Loading profile…</p></div>
+  <div class="pcard glass strong" id="pcard"><p class="loading">Loading profile…</p></div>
 </div>
 <div class="pwall" id="pwall" hidden aria-hidden="true">
   <div class="adcard glass strong" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
     <div class="adtop"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg><span>Made with Zynk</span><small>Sponsored</small></div>
     <h4 id="pwTitle">Want a profile like this?</h4>
     <p class="s">Create yours free in 2 minutes. NFC cards from LKR 2,500.</p>
-    <a class="sbtn" href="signup.html" style="display:block;text-align:center;text-decoration:none">Create mine free</a>
+    <a class="sbtn" href="signup.html">Create mine free</a>
     <button class="sbtn alt" id="pwCont" type="button">Continue to profile</button>
   </div>
 </div>
-<button class="theme-btn" type="button" aria-label="Switch theme" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:max(16px,calc(env(safe-area-inset-right,0px) + 16px));z-index:70"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+<div class="sheet-wrap" id="leadSheet" hidden>
+  <div class="lead-sheet glass strong" role="dialog" aria-modal="true" aria-labelledby="ldTitle">
+    <div class="pb-top"><h3 id="ldTitle">Share your details with <span id="leadTo"></span></h3><button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+    <form id="leadForm" class="form" novalidate>
+      <div><label for="ldName">Your name</label><input class="field" id="ldName" maxlength="60" autocomplete="name"></div>
+      <div><label for="ldContact">Phone or email</label><input class="field" id="ldContact" maxlength="80" autocomplete="tel"></div>
+      <div><label for="ldNote">Message (optional)</label><textarea class="field" id="ldNote" maxlength="300" placeholder="Where you met, what you need."></textarea></div>
+      <div class="err" role="alert"></div>
+      <button type="submit" class="btn primary">Send my details</button>
+    </form>
+    <div id="leadDone" hidden class="lead-done"><svg><use href="#i-check"/></svg><b>Sent.</b><p><span id="leadDoneName"></span> now has your details.</p><button type="button" class="btn ghost glass" data-close>Back to profile</button></div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <img id="lbImg" alt="">
+  <button type="button" class="icon-btn lb-x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  <button type="button" class="icon-btn lb-prev" data-prev aria-label="Previous photo"><svg><use href="#i-arrow"/></svg></button>
+  <button type="button" class="icon-btn lb-next" data-next aria-label="Next photo"><svg><use href="#i-arrow"/></svg></button>
+  <span class="lb-count" id="lbCount"></span>
+</div>
+<button class="theme-btn p-theme" type="button" aria-label="Switch theme"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
 </main>
 <script src="profile.js" defer></script>
 <script src="app.js"></script>

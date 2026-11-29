@@ -41,26 +41,12 @@
     </div>
     <div class="builder">
       <div class="controls glass rv">
-        <div><label for="bInName">Name</label><input class="field" id="bInName" value="Nadeesha Perera" maxlength="26"></div>
-        <div><label for="bInTitle">Headline</label><input class="field" id="bInTitle" value="Wedding photographer · Kandy" maxlength="36"></div>
-        <div><span class="lab" id="thLab">Theme colour</span>
-          <div class="swatches" role="group" aria-labelledby="thLab" id="themes">
-            <button class="sw" style="background:#0a7cff" data-c="#0a7cff" aria-pressed="true" aria-label="Blue"></button>
-            <button class="sw" style="background:#13a89e" data-c="#13a89e" aria-pressed="false" aria-label="Lagoon"></button>
-            <button class="sw" style="background:#ff6b4a" data-c="#ff6b4a" aria-pressed="false" aria-label="Coral"></button>
-            <button class="sw" style="background:#d99a12" data-c="#d99a12" aria-pressed="false" aria-label="Saffron"></button>
-            <button class="sw" style="background:#16181d" data-c="#16181d" aria-pressed="false" aria-label="Graphite"></button>
-          </div>
-        </div>
-        <div><span class="lab">Buttons on your page</span>
-          <div class="toggles" id="bLinksCtl">
-            <label class="tg"><input type="checkbox" id="lkWa" data-t="WhatsApp me" checked><span>WhatsApp</span></label>
-            <label class="tg"><input type="checkbox" id="lkIg" data-t="Instagram" checked><span>Instagram</span></label>
-            <label class="tg"><input type="checkbox" id="lkLi" data-t="LinkedIn"><span>LinkedIn</span></label>
-            <label class="tg"><input type="checkbox" id="lkWeb" data-t="View my portfolio" checked><span>Website</span></label>
-            <label class="tg"><input type="checkbox" id="lkSave" data-t="Save contact" checked><span>Save contact</span></label>
-          </div>
-        </div>
+        <div class="b-photo"><div class="ph-av b-thumb" id="bThumb">NP</div><div><b>Profile photo</b><p class="muted" style="margin:.2rem 0 .6rem;font-size:.88rem">Crop, zoom and finish it in the Photo Builder.</p><button type="button" class="btn ghost glass sm" id="bPhotoBtn"><svg><use href="#i-camera"/></svg>Open Photo Builder</button></div></div>
+        <div class="two"><div><label for="bInName">Name</label><input class="field" id="bInName" value="Nadeesha Perera" maxlength="26"></div>
+        <div><label for="bInTitle">Title</label><input class="field" id="bInTitle" value="Wedding photographer" maxlength="36"></div></div>
+        <div><span class="lab" id="blLab">Layout</span><div class="seg-ctl glass" id="bLayouts" role="group" aria-labelledby="blLab"><span class="blob" aria-hidden="true"></span></div></div>
+        <div><span class="lab" id="thLab">Accent colour</span><div class="swatches" role="group" aria-labelledby="thLab" id="themes"></div></div>
+        <div><span class="lab">Socials</span><div class="plat-grid mini" id="bSoc"></div></div>
         <div><span class="lab" id="plLab">Your plan</span>
           <div class="seg-ctl glass" id="plans" role="group" aria-labelledby="plLab">
             <span class="blob" aria-hidden="true"></span>
@@ -74,20 +60,10 @@
       <div class="bstage glass rv">
         <div class="phone glass" id="bPhone">
           <span class="island"></span>
-          <div class="screen" id="bScreen" style="--pa:#0a7cff">
-            <div class="view on">
-              <div class="top"><span>9:41</span><span id="bUrl">zynk.lk/nadeesha</span></div>
-              <div class="center-v" style="justify-content:flex-start;padding-top:18px">
-                <div class="avatar" id="bAv" style="background:linear-gradient(135deg,var(--pa),color-mix(in srgb,var(--pa) 45%,#ffbd3a))">NP</div>
-                <h4 style="margin:6px 0 0" id="bN">Nadeesha Perera</h4>
-                <p class="s" id="bT">Wedding photographer · Kandy</p>
-                <div id="bLinks" style="width:100%;display:grid;gap:8px;margin-top:6px"></div>
-                <span class="probadge" id="bBadge" hidden>Ad-free · Pro</span>
-              </div>
-            </div>
+          <div class="screen" id="bScreen"><div class="pv-scroll"><div id="bBox"></div></div>
             <div class="adwall" id="adwall" aria-hidden="true">
               <div class="adcard glass strong">
-                <div class="adtop"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="url(#lg1)"/><path d="M10 10.5h12L10.5 21.5H22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Made with Zynk</span><small>Sponsored</small></div>
+                <div class="adtop"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg><span>Made with Zynk</span><small>Sponsored</small></div>
                 <h4>Want a profile like this?</h4>
                 <p class="s">Create yours free in 2 minutes. NFC cards from LKR 2,500.</p>
                 <button class="sbtn" tabindex="-1">Create mine free</button>
@@ -105,17 +81,21 @@
 
 <section id="studio" style="padding-top:0">
   <div class="wrap">
-    <div class="head rv"><div class="kicker">Zynk Card</div><h2 style="margin-top:10px">Design your NFC card.</h2><p>Pick a material and see it before you order. Your card links to the profile you already built, and your page goes ad-free.</p></div>
+    <div class="head rv"><div class="kicker">Zynk Card</div><h2 style="margin-top:10px">Design your NFC card.</h2><p>Pick a material and flip it over: your QR code is printed on the back, so phones without NFC can scan it. Your card links to the profile you already built, and your page goes ad-free.</p></div>
     <div class="studio">
       <div class="studio-stage glass rv" id="cardStage">
-        <div class="ncard m-black" id="ncard">
-          <span class="glare"></span>
-          <div class="row"><span class="brand" id="cBrand">zynk</span><svg class="chip-ic" aria-hidden="true"><use href="#i-nfc"/></svg></div>
-          <div class="row" style="align-items:flex-end">
-            <div><div class="nm" id="cName">Nadeesha Perera</div><div class="tt" id="cTitle">Founder · Lagoon Hospitality</div></div>
-            <svg class="chip-ic" aria-hidden="true"><use href="#i-chip"/></svg>
+        <div class="card-flip studio-flip" id="cardTilt"><div class="cf-inner" id="cfInner">
+          <div class="ncard cf-front m-black" id="ncard">
+            <span class="glare"></span>
+            <div class="row"><span class="brand" id="cBrand">zynk</span><svg class="chip-ic" aria-hidden="true"><use href="#i-nfc"/></svg></div>
+            <div class="row" style="align-items:flex-end">
+              <div><div class="nm" id="cName">Nadeesha Perera</div><div class="tt" id="cTitle">Founder · Lagoon Hospitality</div></div>
+              <svg class="chip-ic" aria-hidden="true"><use href="#i-chip"/></svg>
+            </div>
           </div>
-        </div>
+          <div class="ncard cf-back m-black" id="ncardBack"><span class="glare"></span><canvas class="cqr" id="cQR" aria-label="QR code on the back of the card"></canvas><div class="cb-txt"><b>Tap or scan</b><span id="cUrl">zynk.lk/u/nadeesha</span></div><span class="brand cb-brand">zynk</span></div>
+        </div></div>
+        <button type="button" class="btn ghost glass sm flip-btn" id="cFlip"><svg><use href="#i-rotate"/></svg>Flip to see the back</button>
       </div>
       <div class="controls glass rv">
         <div><label for="inName">Name on card</label><input class="field" id="inName" value="Nadeesha Perera" maxlength="28"></div>
@@ -140,12 +120,12 @@
   <div class="wrap">
     <div class="head rv"><div class="kicker">Included with every profile</div><h2 style="margin-top:10px">More than a card.</h2></div>
     <div class="feats">
-      <div class="feat glass rv"><span class="ic" style="background:linear-gradient(135deg,#4a6cff,#13c2b3)"><svg><use href="#i-qr"/></svg></span><h3>Your own QR code</h3><p>Download it for your shop counter, WhatsApp status or email signature.</p></div>
-      <div class="feat glass rv"><span class="ic" style="background:linear-gradient(135deg,#ff7a59,#ffbd3a)"><svg><use href="#i-edit"/></svg></span><h3>Edit anytime</h3><p>New number or new job? Update your profile and every card and QR shows it.</p></div>
-      <div class="feat glass rv"><span class="ic" style="background:linear-gradient(135deg,#9b5cff,#4a6cff)"><svg><use href="#i-user"/></svg></span><h3>Save to contacts</h3><p>Visitors save your details to their phone with one tap.</p></div>
-      <div class="feat glass rv"><span class="ic" style="background:linear-gradient(135deg,#14a06a,#13c2b3)"><svg><use href="#i-chart"/></svg></span><h3>Analytics</h3><p>See how many people viewed your profile and which buttons they tapped. Full stats on Pro.</p></div>
-      <div class="feat glass rv"><span class="ic" style="background:linear-gradient(135deg,#ff7a59,#9b5cff)"><svg><use href="#i-users"/></svg></span><h3>Team cards</h3><p>Order cards for your staff and manage every profile from one admin account.</p></div>
-      <div class="feat glass rv"><span class="ic" style="background:linear-gradient(135deg,#0a7cff,#14a06a)"><svg><use href="#i-shield"/></svg></span><h3>Lost card? Switch it off</h3><p>Disable a card from your dashboard so it stops opening your profile.</p></div>
+      <div class="feat glass rv"><span class="ic"><svg><use href="#i-qr"/></svg></span><h3>Your own QR code</h3><p>Download it for your shop counter, WhatsApp status or email signature.</p></div>
+      <div class="feat glass rv"><span class="ic"><svg><use href="#i-edit"/></svg></span><h3>Edit anytime</h3><p>New number or new job? Update your profile and every card and QR shows it.</p></div>
+      <div class="feat glass rv"><span class="ic"><svg><use href="#i-user"/></svg></span><h3>Save to contacts</h3><p>Visitors save your details to their phone with one tap.</p></div>
+      <div class="feat glass rv"><span class="ic"><svg><use href="#i-chart"/></svg></span><h3>Analytics</h3><p>See how many people viewed your profile and which buttons they tapped. Full stats on Pro.</p></div>
+      <div class="feat glass rv"><span class="ic"><svg><use href="#i-users"/></svg></span><h3>Team cards</h3><p>Order cards for your staff and manage every profile from one admin account.</p></div>
+      <div class="feat glass rv"><span class="ic"><svg><use href="#i-shield"/></svg></span><h3>Lost card? Switch it off</h3><p>Disable a card from your dashboard so it stops opening your profile.</p></div>
     </div>
   </div>
 </section>
@@ -162,7 +142,9 @@
     <span>© 2026 Zynk · Tap. Connect. Done. · Made in Sri Lanka</span>
   </div>
 </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async></script>
 <script src="app.js"></script>
+<script src="photo.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

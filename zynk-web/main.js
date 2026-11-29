@@ -81,22 +81,26 @@
     if(IO){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)activate(+e.target.dataset.i)})},{rootMargin:"-45% 0px -45% 0px"});steps.forEach(function(s){so.observe(s)})}
   }
 
-  /* ---------- cards: profile builder with free-plan banner ---------- */
-  var bS=$("#bScreen");
-  if(bS){
+  /* ---------- cards: profile builder demo (uses the real profile renderer) ---------- */
+  var bBox=$("#bBox"), Z=window.Zynk;
+  if(bBox&&Z&&Z.renderProfile){
+    var demo={name:"Nadeesha Perera",headline:"Wedding photographer",company:"",location:"Kandy, Sri Lanka",bio:"",phone:"0771234567",email:"",photo:"",cover:"",layout:"classic",theme:Z.THEMES[0][0],exchange:true,
+      socials:[{k:"whatsapp",v:"0771234567"},{k:"instagram",v:"nadeesha.studio"},{k:"linkedin",v:"nadeesha"},{k:"behance",v:"nadeesha"}],links:[{label:"View my portfolio",url:"nadeesha.lk"}],gallery:[]};
     var wall=$("#adwall"), cont=$("#adCont"), plan="free", timer=null;
-    var initials=function(n){return n.trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join("").toUpperCase()||"Z"};
-    var slug=function(n){return (n.trim().split(/\s+/)[0]||"you").toLowerCase().replace(/[^a-z0-9]/g,"")||"you"};
-    var renderB=function(){
-      var n=$("#bInName").value||"Your name";
-      $("#bN").textContent=n; $("#bAv").textContent=initials(n); $("#bT").textContent=$("#bInTitle").value||"Your headline";
-      $("#bUrl").textContent="zynk.lk/"+slug(n);
-      var box=$("#bLinks"); box.innerHTML="";
-      $$("#bLinksCtl input").forEach(function(c,i){if(!c.checked)return;var b=document.createElement("button");b.className="sbtn"+(box.children.length?" alt":"");b.tabIndex=-1;b.textContent=c.dataset.t;box.appendChild(b)});
-    };
-    ["bInName","bInTitle"].forEach(function(id){$("#"+id).addEventListener("input",renderB)});
-    $$("#bLinksCtl input").forEach(function(c){c.addEventListener("change",renderB)});
-    $$("#themes .sw").forEach(function(b){b.addEventListener("click",function(){$$("#themes .sw").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");bS.style.setProperty("--pa",b.dataset.c)})});
+    var renderB=function(){Z.renderProfile(bBox,demo,{compact:true});var t=$("#bThumb");t.innerHTML="";if(demo.photo){var im=document.createElement("img");im.src=demo.photo;im.alt="";t.appendChild(im)}else t.textContent=Z.initials(demo.name)};
+    $("#bInName").addEventListener("input",function(){demo.name=this.value;renderB()});
+    $("#bInTitle").addEventListener("input",function(){demo.headline=this.value;renderB()});
+    $("#bPhotoBtn").addEventListener("click",function(){Z.photoBuilder.open({kind:"photo",src:demo.photo}).then(function(d){if(d){demo.photo=d;renderB()}})});
+    var lays=$("#bLayouts"), toLay=blobFor(lays);
+    Z.LAYOUTS.forEach(function(l,i){var b=document.createElement("button");b.type="button";b.textContent=l[1];b.setAttribute("aria-pressed",i===0);
+      b.addEventListener("click",function(){$$("button",lays).forEach(function(x){x.setAttribute("aria-pressed",x===b)});toLay(b);demo.layout=l[0];renderB()});lays.appendChild(b)});
+    var th=$("#themes");
+    Z.THEMES.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.className="sw";b.style.background=t[0];b.setAttribute("aria-label",t[1]);b.setAttribute("aria-pressed",i===0);
+      b.addEventListener("click",function(){$$(".sw",th).forEach(function(x){x.setAttribute("aria-pressed",x===b)});demo.theme=t[0];renderB()});th.appendChild(b)});
+    var soc=$("#bSoc"), SAMPLE={whatsapp:"0771234567",instagram:"nadeesha.studio",linkedin:"nadeesha",behance:"nadeesha",facebook:"nadeesha",tiktok:"nadeesha",youtube:"nadeesha",x:"nadeesha"};
+    Object.keys(SAMPLE).forEach(function(k){var p=Z.platform(k);var b=document.createElement("button");b.type="button";b.className="plat";
+      b.setAttribute("aria-pressed",demo.socials.some(function(s){return s.k===k}));b.appendChild(Z.icon("b-"+k));var sp=document.createElement("span");sp.textContent=p.n;b.appendChild(sp);
+      b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")==="true";if(on)demo.socials=demo.socials.filter(function(s){return s.k!==k});else demo.socials.push({k:k,v:SAMPLE[k]});b.setAttribute("aria-pressed",!on);renderB()});soc.appendChild(b)});
     var closeWall=function(){clearInterval(timer);wall.classList.remove("show")};
     var scan=function(){
       closeWall(); if(plan!=="free") return;
@@ -109,30 +113,35 @@
     var plansEl=$("#plans"), toPlan=blobFor(plansEl);
     var notes={free:"Visitors see a Zynk banner first, then tap Continue.",pro:"Pro plan: visitors go straight to your profile.",card:"NFC card owners get an ad-free profile, with no monthly fee."};
     $$("button",plansEl).forEach(function(b){b.addEventListener("click",function(){
-      $$("button",plansEl).forEach(function(x){x.setAttribute("aria-pressed",x===b)});toPlan(b);plan=b.dataset.p;
-      $("#planNote").textContent=notes[plan]; var badge=$("#bBadge"); badge.hidden=plan==="free"; badge.textContent=plan==="card"?"Ad-free · NFC Card":"Ad-free · Pro"; scan();
+      $$("button",plansEl).forEach(function(x){x.setAttribute("aria-pressed",x===b)});toPlan(b);plan=b.dataset.p;$("#planNote").textContent=notes[plan];scan();
     })});
-    var placePlan=function(){toPlan($("button[aria-pressed=true]",plansEl))};
-    renderB(); placePlan(); addEventListener("resize",placePlan); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placePlan);
+    var placeSeg=function(){toPlan($("button[aria-pressed=true]",plansEl));toLay($("button[aria-pressed=true]",lays))};
+    renderB(); placeSeg(); addEventListener("resize",placeSeg); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeSeg);
     if(IO){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){scan();o.disconnect()}},{threshold:.5}).observe($("#bPhone"))}
   }
 
-  /* ---------- cards: 3D card designer ---------- */
-  var card=$("#ncard"), cs=$("#cardStage");
-  if(card&&cs){
+  /* ---------- cards: 3D card designer with QR on the back ---------- */
+  var cfInner=$("#cfInner"), cs=$("#cardStage");
+  if(cfInner&&cs){
+    var flipped=false, tiltX=0, tiltY=0, mat="m-black", QRC={"m-black":"#f3f4f6","m-white":"#0d0e11","m-wood":"#fdf2e3","m-steel":"#141820","m-gold":"#2b1f05"};
+    var apply=function(){cfInner.style.transform="rotateY("+((flipped?180:0)+tiltY)+"deg) rotateX("+tiltX+"deg)"};
+    var slugN=function(){return (($("#inName").value||"you").trim().split(/\s+/)[0]||"you").toLowerCase().replace(/[^a-z0-9]/g,"")||"you"};
+    var drawCardQR=function(){var url="https://zynk.lk/u/"+slugN();$("#cUrl").textContent="zynk.lk/u/"+slugN();var c=$("#cQR");if(c&&window.Zynk&&Zynk.drawQR)Zynk.drawQR(c,url,{color:QRC[mat],bg:null,scale:8,margin:0})};
     cs.addEventListener("pointermove",function(e){
-      if(reduce) return; var r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
-      card.style.transform="rotateY("+((x-.5)*22)+"deg) rotateX("+((.5-y)*16)+"deg)";
-      card.style.setProperty("--gx",(x*100)+"%"); card.style.setProperty("--gy",(y*100)+"%");
+      if(reduce) return; var r=cs.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      tiltY=(x-.5)*20; tiltX=(.5-y)*14; cfInner.style.transition="transform .25s ease-out"; apply();
+      $$(".ncard",cfInner).forEach(function(c){c.style.setProperty("--gx",(x*100)+"%");c.style.setProperty("--gy",(y*100)+"%")});
     });
-    cs.addEventListener("pointerleave",function(){card.style.transform=""});
-    $("#inName").addEventListener("input",function(e){$("#cName").textContent=e.target.value||"Your name"});
+    cs.addEventListener("pointerleave",function(){tiltX=tiltY=0;cfInner.style.transition="";apply()});
+    $("#cFlip").addEventListener("click",function(){flipped=!flipped;cfInner.style.transition="";apply();this.lastChild.textContent=flipped?"Flip to see the front":"Flip to see the back"});
+    $("#inName").addEventListener("input",function(e){$("#cName").textContent=e.target.value||"Your name";drawCardQR()});
     $("#inTitle").addEventListener("input",function(e){$("#cTitle").textContent=e.target.value||"Title · Company"});
     $$("#swatches .sw").forEach(function(b){b.addEventListener("click",function(){
       $$("#swatches .sw").forEach(function(x){x.setAttribute("aria-pressed","false")}); b.setAttribute("aria-pressed","true");
-      card.className="ncard "+b.dataset.m; $("#matName").textContent=b.dataset.name; $("#cPrice").textContent=fmt(+b.dataset.p);
-      if(!reduce&&card.animate)card.animate([{transform:"rotateY(0) scale(1)"},{transform:"rotateY(180deg) scale(.92)"},{transform:"rotateY(360deg) scale(1)"}],{duration:900,easing:"cubic-bezier(.34,1.56,.64,1)"});
+      mat=b.dataset.m; $("#ncard").className="ncard cf-front "+mat; $("#ncardBack").className="ncard cf-back "+mat;
+      $("#matName").textContent=b.dataset.name; $("#cPrice").textContent=fmt(+b.dataset.p); drawCardQR();
     })});
+    drawCardQR();
   }
 
   /* ---------- solutions: dashboard ---------- */
